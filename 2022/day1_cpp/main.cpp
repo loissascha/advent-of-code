@@ -3,6 +3,14 @@
 #include <string>
 #include <vector>
 
+int combineNumbers(const std::vector<int> &numbers) {
+  int numSize = 0;
+  for (int n : numbers) {
+    numSize += n;
+  }
+  return numSize;
+}
+
 int main() {
   std::ifstream file("input_test.txt");
 
@@ -13,14 +21,11 @@ int main() {
 
   std::string line;
   std::vector<int> numbers;
-  int biggestNumber;
+  int biggestNumber = 0;
 
   while (std::getline(file, line)) {
-    if (line == "") {
-      int numSize = 0;
-      for (int n : numbers) {
-        numSize += n;
-      }
+    if (line.empty()) {
+      int numSize = combineNumbers(numbers);
       if (numSize > biggestNumber) {
         biggestNumber = numSize;
       }
@@ -30,10 +35,7 @@ int main() {
     numbers.push_back(std::stoi(line));
   }
 
-  int numSize = 0;
-  for (int n : numbers) {
-    numSize += n;
-  }
+  int numSize = combineNumbers(numbers);
   if (numSize > biggestNumber) {
     biggestNumber = numSize;
   }
