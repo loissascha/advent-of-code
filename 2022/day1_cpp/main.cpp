@@ -12,7 +12,7 @@ int combineNumbers(const std::vector<int> &numbers) {
 }
 
 int main() {
-  std::ifstream file("input_test.txt");
+  std::ifstream file("input.txt");
 
   if (!file) {
     std::cout << "Failed to open file!";
