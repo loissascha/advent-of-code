@@ -5,7 +5,12 @@
 #include <string>
 #include <vector>
 
-int combineNumbers(const std::vector<int> &numbers) {
+using std::cout;
+using std::ifstream;
+using std::string;
+using std::vector;
+
+int combineNumbers(const vector<int> &numbers) {
   int numSize = 0;
   for (int n : numbers) {
     numSize += n;
@@ -14,39 +19,37 @@ int combineNumbers(const std::vector<int> &numbers) {
 }
 
 int main() {
-  std::ifstream file("input.txt");
+  ifstream file("input.txt");
 
   if (!file) {
-    std::cout << "Failed to open file!";
+    cout << "Failed to open file!";
     return 1;
   }
 
-  std::string line;
-  std::vector<int> numbers;
-  std::vector<int> carriedCalories;
+  string line;
+  vector<int> numbers;
+  vector<int> carriedCalories;
 
-  while (std::getline(file, line)) {
+  while (getline(file, line)) {
     if (line.empty()) {
       int numSize = combineNumbers(numbers);
       carriedCalories.push_back(numSize);
       numbers.clear();
       continue;
     }
-    numbers.push_back(std::stoi(line));
+    numbers.push_back(stoi(line));
   }
 
   int numSize = combineNumbers(numbers);
   carriedCalories.push_back(numSize);
 
-  std::sort(carriedCalories.begin(), carriedCalories.end(), std::greater<>());
+  sort(carriedCalories.begin(), carriedCalories.end(), std::greater<>());
 
-  std::cout << "1. Place: " << carriedCalories[0] << "\n";
-  std::cout << "2. Place: " << carriedCalories[1] << "\n";
-  std::cout << "3. Place: " << carriedCalories[2] << "\n";
+  cout << "1. Place: " << carriedCalories[0] << "\n";
+  cout << "2. Place: " << carriedCalories[1] << "\n";
+  cout << "3. Place: " << carriedCalories[2] << "\n";
 
   int c = carriedCalories[0] + carriedCalories[1] + carriedCalories[2];
-  std::cout << "combined: " << c << "\n";
-
-  // std::cout << "Biggest number: " << biggestNumber << "\n";
+  cout << "combined: " << c << "\n";
   return 0;
 }
