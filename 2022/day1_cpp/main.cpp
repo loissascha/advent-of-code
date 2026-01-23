@@ -1,4 +1,6 @@
+#include <algorithm>
 #include <fstream>
+#include <functional>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -21,14 +23,12 @@ int main() {
 
   std::string line;
   std::vector<int> numbers;
-  int biggestNumber = 0;
+  std::vector<int> carriedCalories;
 
   while (std::getline(file, line)) {
     if (line.empty()) {
       int numSize = combineNumbers(numbers);
-      if (numSize > biggestNumber) {
-        biggestNumber = numSize;
-      }
+      carriedCalories.push_back(numSize);
       numbers.clear();
       continue;
     }
@@ -36,10 +36,17 @@ int main() {
   }
 
   int numSize = combineNumbers(numbers);
-  if (numSize > biggestNumber) {
-    biggestNumber = numSize;
-  }
+  carriedCalories.push_back(numSize);
 
-  std::cout << "Biggest number: " << biggestNumber << "\n";
+  std::sort(carriedCalories.begin(), carriedCalories.end(), std::greater<>());
+
+  std::cout << "1. Place: " << carriedCalories[0] << "\n";
+  std::cout << "2. Place: " << carriedCalories[1] << "\n";
+  std::cout << "3. Place: " << carriedCalories[2] << "\n";
+
+  int c = carriedCalories[0] + carriedCalories[1] + carriedCalories[2];
+  std::cout << "combined: " << c << "\n";
+
+  // std::cout << "Biggest number: " << biggestNumber << "\n";
   return 0;
 }
