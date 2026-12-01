@@ -2,13 +2,33 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"slices"
 	"strconv"
 	"strings"
 )
 
 func main() {
-	fmt.Println("start")
+	c, err := os.ReadFile("input.txt")
+	if err != nil {
+		panic(err)
+	}
+
+	numbers, err := readLines(string(c))
+	if err != nil {
+		panic(err)
+	}
+
+	m, err := getMap(numbers)
+	if err != nil {
+		panic(err)
+	}
+
+	numbs := getNumbs(m)
+	sortNumbsByHighest(numbs)
+	result := multiplyTop3(numbs)
+
+	fmt.Println("final result: ", result)
 }
 
 type Numb struct {
