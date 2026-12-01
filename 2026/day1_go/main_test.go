@@ -1,5 +1,10 @@
 package main
 
+import (
+	"fmt"
+	"testing"
+)
+
 const testInput = `57
 57
 55
@@ -21,3 +26,12 @@ const testInput = `57
 43
 43
 76`
+
+func TestTestInput(t *testing.T) {
+	numbers, err := readLines(testInput)
+	if err != nil {
+		t.Fatalf("Error reading lines: %s", err.Error())
+	}
+
+	fmt.Println("numbers: ", numbers)
+}
