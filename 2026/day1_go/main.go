@@ -28,7 +28,11 @@ func main() {
 	sortNumbsByHighest(numbs)
 	result := multiplyTop3(numbs)
 
-	fmt.Println("final result: ", result)
+	fmt.Println("part1 result: ", result)
+
+	sortNumbsByLowerst(numbs)
+	result = multiplyTop3(numbs)
+	fmt.Println("part2 result: ", result)
 }
 
 type Numb struct {
@@ -54,6 +58,18 @@ func sortNumbsByHighest(input []Numb) {
 		}
 		if a.Count > b.Count {
 			return -1
+		}
+		return 0
+	})
+}
+
+func sortNumbsByLowerst(input []Numb) {
+	slices.SortFunc(input, func(a Numb, b Numb) int {
+		if a.Count < b.Count {
+			return -1
+		}
+		if a.Count > b.Count {
+			return 1
 		}
 		return 0
 	})
