@@ -27,16 +27,28 @@ func getNumbs(input map[int]int) []Numb {
 	return result
 }
 
-func sortNumbs(input []Numb) {
+func sortNumbsByHighest(input []Numb) {
 	slices.SortFunc(input, func(a Numb, b Numb) int {
 		if a.Count < b.Count {
-			return -1
+			return 1
 		}
 		if a.Count > b.Count {
-			return 1
+			return -1
 		}
 		return 0
 	})
+}
+
+func multiplyTop3(input []Numb) int64 {
+	var res int64 = 0
+	for i := 0; i < 3; i++ {
+		if res == 0 {
+			res = int64(input[i].Number)
+			continue
+		}
+		res *= int64(input[i].Number)
+	}
+	return res
 }
 
 func getMap(numbers []int) (map[int]int, error) {

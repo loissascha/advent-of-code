@@ -46,7 +46,12 @@ func TestTestInput(t *testing.T) {
 
 	fmt.Println("numbs: ", numbs)
 
-	sortNumbs(numbs)
+	sortNumbsByHighest(numbs)
 
 	fmt.Println("sorted: ", numbs)
+
+	result := multiplyTop3(numbs)
+
+	fmt.Println("final result: ", result)
+
 }
