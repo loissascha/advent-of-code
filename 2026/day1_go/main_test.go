@@ -45,4 +45,8 @@ func TestTestInput(t *testing.T) {
 	numbs := getNumbs(m)
 
 	fmt.Println("numbs: ", numbs)
+
+	sortNumbs(numbs)
+
+	fmt.Println("sorted: ", numbs)
 }

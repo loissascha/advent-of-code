@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -24,6 +25,18 @@ func getNumbs(input map[int]int) []Numb {
 		})
 	}
 	return result
+}
+
+func sortNumbs(input []Numb) {
+	slices.SortFunc(input, func(a Numb, b Numb) int {
+		if a.Count < b.Count {
+			return -1
+		}
+		if a.Count > b.Count {
+			return 1
+		}
+		return 0
+	})
 }
 
 func getMap(numbers []int) (map[int]int, error) {
