@@ -34,4 +34,15 @@ func TestTestInput(t *testing.T) {
 	}
 
 	fmt.Println("numbers: ", numbers)
+
+	m, err := getMap(numbers)
+	if err != nil {
+		t.Fatalf("failed to get Map: %s", err.Error())
+	}
+
+	fmt.Println("map: ", m)
+
+	numbs := getNumbs(m)
+
+	fmt.Println("numbs: ", numbs)
 }

@@ -10,6 +10,35 @@ func main() {
 	fmt.Println("start")
 }
 
+type Numb struct {
+	Number int
+	Count  int
+}
+
+func getNumbs(input map[int]int) []Numb {
+	result := make([]Numb, 0, len(input))
+	for k, v := range input {
+		result = append(result, Numb{
+			Number: k,
+			Count:  v,
+		})
+	}
+	return result
+}
+
+func getMap(numbers []int) (map[int]int, error) {
+	result := make(map[int]int)
+	for _, n := range numbers {
+		mr, ok := result[n]
+		if !ok {
+			result[n] = 1
+			continue
+		}
+		result[n] = mr + 1
+	}
+	return result, nil
+}
+
 func readLines(input string) ([]int, error) {
 	lines := strings.Split(input, "\n")
 	result := make([]int, 0, len(lines))
