@@ -19,28 +19,16 @@ func main() {
 
 }
 
+func part2(street map[rune]pos) {
+
+}
+
 func part1(street map[rune]pos) {
 	distance, err := calculateDistance(street, input, true)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("part1 result: ", distance)
-}
-
-func countRunesInInput(input string) map[rune]int {
-	result := make(map[rune]int)
-	input = fmt.Sprintf("%s%s", string(streetStr[0]), input)
-
-	for _, r := range input {
-		res, ok := result[r]
-		if !ok {
-			result[r] = 1
-			continue
-		}
-		result[r] = res + 1
-	}
-
-	return result
 }
 
 func rearrangeInput(input string, street map[rune]pos, fixInput bool) (string, error) {
