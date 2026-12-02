@@ -17,8 +17,10 @@ func getDistanceTo(start rune, end rune, street map[rune]pos) (int, error) {
 	return distance, nil
 }
 
-func calculateDistance(street map[rune]pos, input string) (int, error) {
-	input = fmt.Sprintf("%s%s", string(streetStr[0]), input)
+func calculateDistance(street map[rune]pos, input string, fixInput bool) (int, error) {
+	if fixInput {
+		input = fmt.Sprintf("%s%s", string(streetStr[0]), input)
+	}
 	count := 0
 	for i, r := range input {
 		if len(input) > i+1 {

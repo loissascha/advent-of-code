@@ -6,8 +6,9 @@ import (
 )
 
 type testProgram struct {
-	prog   string
-	result int
+	prog     string
+	expected string
+	result   int
 }
 
 var testingPrograms = []testProgram{
@@ -24,7 +25,7 @@ func TestProgs(t *testing.T) {
 	}
 
 	for _, tp := range testingPrograms {
-		distance, err := calculateDistance(street, tp.prog)
+		distance, err := calculateDistance(street, tp.prog, true)
 		if err != nil {
 			t.Fatal("error calculating distance", tp.prog, err)
 		}
@@ -35,17 +36,35 @@ func TestProgs(t *testing.T) {
 }
 
 var testingPart2Programs = []testProgram{
-	{prog: "rybryb", result: 32},
+	{prog: "rybryb", expected: "rrrbbyy", result: 32},
+	{prog: "vrvbvg", expected: "rrvvvbg", result: 33},
+	{prog: "groovyyoyo", expected: "rrvgyyyoooo", result: 55},
 }
 
 func TestPrograsPart2(t *testing.T) {
-	// street, err := generateStreet(streetStr)
-	// if err != nil {
-	// 	t.Fatal("error generating street", err)
-	// }
+	street, err := generateStreet(streetStr)
+	if err != nil {
+		t.Fatal("error generating street", err)
+	}
 
 	for _, tp := range testingPart2Programs {
 		runes := countRunesInInput(tp.prog)
 		fmt.Println("runes:", runes)
+		rearranged, err := rearrangeInput(tp.prog, street, true)
+		if err != nil {
+			t.Fatal("error rearranging inputs", err)
+		}
+		fmt.Println("rearranged:", rearranged)
+		if rearranged != tp.expected {
+			t.Fatal("expected did not match", tp.prog, rearranged, tp.expected)
+		}
+		dist, err := calculateDistance(street, rearranged, false)
+		if err != nil {
+			t.Fatal("failed to calcualte distance", err)
+		}
+		fmt.Println("distance", dist)
+		if dist != tp.result {
+			t.Fatal("expected distance does not match. Got:", dist, "expected:", tp.result, "prog:", tp.prog)
+		}
 	}
 }
