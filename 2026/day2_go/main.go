@@ -1,12 +1,16 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 )
 
 func main() {
-	street := generateStreet("roygbv")
+	street, err := generateStreet("roygbv")
+	if err != nil {
+		panic(err)
+	}
 	fmt.Println("street: ", street)
 }
 
@@ -14,7 +18,7 @@ type pos struct {
 	distanceToNext map[rune]int
 }
 
-func generateStreet(section string) map[rune]pos {
+func generateStreet(section string) (map[rune]pos, error) {
 	result := make(map[rune]pos)
 
 	street := getSectionSlice(section)
@@ -24,8 +28,10 @@ func generateStreet(section string) map[rune]pos {
 			distanceToNext: make(map[rune]int),
 		}
 		for _, r2 := range street {
-			// starting from this (i1) position -> go through the section and try to find it
-			// if not found start from 0 and keep the count
+			_, exists := p.distanceToNext[r2]
+			if exists {
+				return nil, errors.New("this should not be possible??")
+			}
 
 			found := false
 			count := 1
@@ -54,12 +60,11 @@ func generateStreet(section string) map[rune]pos {
 				continue
 			}
 			p.distanceToNext[r2] = len(street)
-			found = true
 		}
 		result[r] = p
 	}
 
-	return result
+	return result, nil
 }
 
 func getSectionSlice(input string) []rune {
