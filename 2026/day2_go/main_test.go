@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"testing"
 )
 
@@ -30,5 +31,21 @@ func TestProgs(t *testing.T) {
 		if distance != tp.result {
 			t.Fatal("result failed for test program:", tp.prog, "expected result:", tp.result, "got result:", distance)
 		}
+	}
+}
+
+var testingPart2Programs = []testProgram{
+	{prog: "rybryb", result: 32},
+}
+
+func TestPrograsPart2(t *testing.T) {
+	// street, err := generateStreet(streetStr)
+	// if err != nil {
+	// 	t.Fatal("error generating street", err)
+	// }
+
+	for _, tp := range testingPart2Programs {
+		runes := countRunesInInput(tp.prog)
+		fmt.Println("runes:", runes)
 	}
 }
