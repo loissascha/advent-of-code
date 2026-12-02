@@ -48,8 +48,6 @@ func TestPrograsPart2(t *testing.T) {
 	}
 
 	for _, tp := range testingPart2Programs {
-		runes := countRunesInInput(tp.prog)
-		fmt.Println("runes:", runes)
 		rearranged, err := rearrangeInput(tp.prog, street, true)
 		if err != nil {
 			t.Fatal("error rearranging inputs", err)
