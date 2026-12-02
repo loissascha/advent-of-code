@@ -17,10 +17,20 @@ func main() {
 
 	part1(street)
 
+	part2(street)
 }
 
 func part2(street map[rune]pos) {
-
+	rearranged, err := rearrangeInput(input, street, true)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("rearranged:", rearranged)
+	dist, err := calculateDistance(street, rearranged, false)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("part2 result:", dist)
 }
 
 func part1(street map[rune]pos) {
