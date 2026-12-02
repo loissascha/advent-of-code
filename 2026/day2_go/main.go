@@ -21,12 +21,12 @@ func main() {
 }
 
 func part2(street map[rune]pos) {
-	rearranged, err := rearrangeInput(input, street, true)
+	rearranged, err := rearrangeInput(fixInput(input, street), street)
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("rearranged:", rearranged)
-	dist, err := calculateDistance(street, rearranged, false)
+	dist, err := calculateDistance(street, rearranged)
 	if err != nil {
 		panic(err)
 	}
@@ -34,17 +34,18 @@ func part2(street map[rune]pos) {
 }
 
 func part1(street map[rune]pos) {
-	distance, err := calculateDistance(street, input, true)
+	distance, err := calculateDistance(street, fixInput(input, street))
 	if err != nil {
 		panic(err)
 	}
 	fmt.Println("part1 result: ", distance)
 }
 
-func rearrangeInput(input string, street map[rune]pos, fixInput bool) (string, error) {
-	if fixInput {
-		input = fmt.Sprintf("%s%s", string(streetStr[0]), input)
-	}
+func fixInput(input string, street map[rune]pos) string {
+	return fmt.Sprintf("%s%s", string(streetStr[0]), input)
+}
+
+func rearrangeInput(input string, street map[rune]pos) (string, error) {
 	sb := strings.Builder{}
 
 	next := ""

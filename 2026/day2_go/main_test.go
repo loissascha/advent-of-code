@@ -25,7 +25,7 @@ func TestProgs(t *testing.T) {
 	}
 
 	for _, tp := range testingPrograms {
-		distance, err := calculateDistance(street, tp.prog, true)
+		distance, err := calculateDistance(street, fixInput(tp.prog, street))
 		if err != nil {
 			t.Fatal("error calculating distance", tp.prog, err)
 		}
@@ -48,7 +48,7 @@ func TestPrograsPart2(t *testing.T) {
 	}
 
 	for _, tp := range testingPart2Programs {
-		rearranged, err := rearrangeInput(tp.prog, street, true)
+		rearranged, err := rearrangeInput(fixInput(tp.prog, street), street)
 		if err != nil {
 			t.Fatal("error rearranging inputs", err)
 		}
@@ -56,7 +56,7 @@ func TestPrograsPart2(t *testing.T) {
 		if rearranged != tp.expected {
 			t.Fatal("expected did not match", tp.prog, rearranged, tp.expected)
 		}
-		dist, err := calculateDistance(street, rearranged, false)
+		dist, err := calculateDistance(street, rearranged)
 		if err != nil {
 			t.Fatal("failed to calcualte distance", err)
 		}
