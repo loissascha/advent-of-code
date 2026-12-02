@@ -5,23 +5,28 @@ import (
 	"fmt"
 )
 
+func getDistanceTo(start rune, end rune, street map[rune]pos) (int, error) {
+	startPos, ok := street[start]
+	if !ok {
+		return 0, errors.New("start pos not found")
+	}
+	distance, ok := startPos.distanceToNext[end]
+	if !ok {
+		return 0, errors.New("end pos link not found")
+	}
+	return distance, nil
+}
+
 func calculateDistance(street map[rune]pos, input string) (int, error) {
-
 	input = fmt.Sprintf("%s%s", string(streetStr[0]), input)
-
 	count := 0
 	for i, r := range input {
-		currentPos, exists := street[r]
-		if !exists {
-			return 0, errors.New("invalid position")
-		}
 		if len(input) > i+1 {
-			nextR := input[i+1]
-			distance, exists := currentPos.distanceToNext[rune(nextR)]
-			if !exists {
-				return 0, errors.New("invalid position (2)")
+			next := input[i+1]
+			distance, err := getDistanceTo(r, rune(next), street)
+			if err != nil {
+				return 0, err
 			}
-			fmt.Println("from:", string(r), "to:", string(nextR), "distance:", distance)
 			count += distance
 		}
 	}

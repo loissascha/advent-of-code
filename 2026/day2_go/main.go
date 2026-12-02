@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 const streetStr = "roygbv"
@@ -34,4 +35,23 @@ func countRunesInInput(input string) map[rune]int {
 	}
 
 	return result
+}
+
+func rearrangeInput(input string, street map[rune]pos) {
+	sb := strings.Builder{}
+
+	next := ""
+	for input != "" {
+		next, input = findNext(next, input, street)
+		sb.WriteString(next)
+	}
+}
+
+func findNext(current string, input string, street map[rune]pos) (string, string) {
+	if current == "" {
+		next := input[0]
+		input = input[1:]
+		return string(next), input
+	}
+	return "", input
 }
