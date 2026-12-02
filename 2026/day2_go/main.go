@@ -23,6 +23,7 @@ func generateStreet(section string) (map[rune]pos, error) {
 
 	street := getSectionSlice(section)
 
+	// TODO: make this more pretty
 	for i1, r := range street {
 		p := pos{
 			distanceToNext: make(map[rune]int),
