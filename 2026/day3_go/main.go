@@ -21,11 +21,6 @@ type Row struct {
 	TreePositions []int
 }
 
-// #...#
-// .....
-// .....
-// .....
-// #...#
 func countSquares(input string) int {
 	input = strings.TrimSpace(input)
 
@@ -46,19 +41,24 @@ func countSquares(input string) int {
 				continue
 			}
 
-			// check from this one all the others that are coming after for squares
-			for n := i + 1; n < len(row.TreePositions); n++ {
-				x2 := row.TreePositions[n]
-				diff := x2 - x
-				fmt.Println("comparing x:", x, "to x2:", x2, "on y:", y, "diff:", diff)
-
-				requiredY := y + diff
-				if isTree(requiredY, x, treeMap) && isTree(requiredY, x2, treeMap) {
-					fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", requiredY)
-					count++
+			for x2 := 0; x2 < row.Length; x2++ {
+				// only check to the right
+				if x2 <= x {
+					continue
 				}
-			}
 
+				diff := x2 - x
+
+				// straight square (from part 1)
+				if isTree(y, x2, treeMap) {
+					y2 := y + diff
+					if isTree(y2, x, treeMap) && isTree(y2, x2, treeMap) {
+						fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
+						count++
+					}
+				}
+
+			}
 		}
 	}
 
