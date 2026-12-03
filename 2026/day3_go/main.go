@@ -13,7 +13,10 @@ func main() {
 	}
 
 	squares := countSquaresSimple(string(input))
-	fmt.Println("final count:", squares)
+	fmt.Println("part1 count:", squares)
+
+	c2 := countSquares(string(input))
+	fmt.Println("part2 count:", c2)
 }
 
 type Row struct {
@@ -30,20 +33,11 @@ func countSquares(input string) int {
 	count := 0
 
 	for y, row := range treeMap {
-		if len(row.TreePositions) <= 1 {
-			continue
-		}
-
-		for i, x := range row.TreePositions {
-
-			// there are no more trees after this one
-			if len(row.TreePositions) <= i+1 {
-				continue
-			}
-
-			for dist := 1; dist < row.Length-x; dist++ {
+		for _, x := range row.TreePositions {
+			for dist := 1; dist <= row.Length+5; dist++ {
 				rotation := 0
 				for rotation < dist {
+					// fmt.Println("testing dist:", dist, "rotation:", rotation)
 					x2 := x + dist - rotation
 					y2 := y + rotation
 
