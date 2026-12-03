@@ -53,7 +53,8 @@ func countSquares(input string) int {
 				if isTree(y, x2, treeMap) {
 					y2 := y + diff
 					if isTree(y2, x, treeMap) && isTree(y2, x2, treeMap) {
-						// fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
+						fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
+						drawSquare(x, x2, y, y2, row.Length)
 						count++
 					}
 				}
@@ -63,6 +64,23 @@ func countSquares(input string) int {
 	}
 
 	return count
+}
+
+func drawSquare(x1, x2, y1, y2, length int) {
+	height := (y2 - y1) + 1
+
+	for i := range height {
+		y := y1 + i
+		for x := range length {
+			if (x == x1 || x == x2) && (y == y1 || y == y2) {
+				fmt.Print("#")
+			} else {
+				fmt.Print(".")
+			}
+		}
+		fmt.Print("\n")
+	}
+
 }
 
 func isTree(iy, ix int, m map[int]Row) bool {
