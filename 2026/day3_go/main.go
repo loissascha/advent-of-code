@@ -65,7 +65,11 @@ func countSquares(input string) int {
 }
 
 func isTree(iy, ix int, m map[int]Row) bool {
-	for _, x := range m[iy].TreePositions {
+	row, found := m[iy]
+	if !found {
+		return false
+	}
+	for _, x := range row.TreePositions {
 		if x == ix {
 			return true
 		}
