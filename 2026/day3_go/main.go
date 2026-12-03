@@ -2,11 +2,18 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
 func main() {
+	input, err := os.ReadFile("input.txt")
+	if err != nil {
+		panic(err)
+	}
 
+	squares := countSquares(string(input))
+	fmt.Println("final count:", squares)
 }
 
 type Row struct {
