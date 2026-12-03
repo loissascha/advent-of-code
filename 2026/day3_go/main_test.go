@@ -15,7 +15,7 @@ func TestCase1(t *testing.T) {
 	`
 	expectedCount := 1
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -33,7 +33,7 @@ func TestCase2(t *testing.T) {
 	`
 	expectedCount := 1
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -51,7 +51,7 @@ func TestCase3(t *testing.T) {
 	`
 	expectedCount := 1
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -69,7 +69,7 @@ func TestCase4(t *testing.T) {
 	`
 	expectedCount := 1
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -86,7 +86,7 @@ func TestCase5(t *testing.T) {
 	`
 	expectedCount := 2
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -104,7 +104,7 @@ func TestCase6(t *testing.T) {
 	`
 	expectedCount := 2
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -124,7 +124,7 @@ func TestCase7(t *testing.T) {
 	`
 	expectedCount := 2
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -142,7 +142,7 @@ func TestCase8(t *testing.T) {
 	`
 	expectedCount := 2
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
@@ -160,14 +160,13 @@ func Test5Squares(t *testing.T) {
 	`
 	expectedCount := 5
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {
 		t.Fatal("wrong count:", count, "expected:", expectedCount)
 	}
 }
-
 
 func Test30Squares(t *testing.T) {
 	input := `
@@ -179,7 +178,7 @@ func Test30Squares(t *testing.T) {
 	`
 	expectedCount := 30
 
-	count := countSquares(input)
+	count := countSquaresSimple(input)
 	fmt.Println("final count:", count)
 
 	if count != expectedCount {

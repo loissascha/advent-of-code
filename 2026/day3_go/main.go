@@ -12,7 +12,7 @@ func main() {
 		panic(err)
 	}
 
-	squares := countSquares(string(input))
+	squares := countSquaresSimple(string(input))
 	fmt.Println("final count:", squares)
 }
 
@@ -22,6 +22,52 @@ type Row struct {
 }
 
 func countSquares(input string) int {
+	input = strings.TrimSpace(input)
+
+	treeMap := mapTreesNew(input)
+	fmt.Println("mapped to:", treeMap)
+
+	count := 0
+
+	for y, row := range treeMap {
+		if len(row.TreePositions) <= 1 {
+			continue
+		}
+
+		for i, x := range row.TreePositions {
+
+			// there are no more trees after this one
+			if len(row.TreePositions) <= i+1 {
+				continue
+			}
+
+			for dist := 1; dist < row.Length-x; dist++ {
+				rotation := 0
+				for rotation < dist {
+					x2 := x + dist - rotation
+					y2 := y + rotation
+
+					x3 := x - rotation
+					y3 := x + dist - rotation
+
+					y4 := y3 + rotation
+					x4 := x2 - rotation
+
+					if isTree(y, x, treeMap) && isTree(y2, x2, treeMap) && isTree(y3, x3, treeMap) && isTree(y4, x4, treeMap) {
+						fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
+						count++
+					}
+
+					rotation++
+				}
+			}
+		}
+	}
+
+	return count
+}
+
+func countSquaresSimple(input string) int {
 	input = strings.TrimSpace(input)
 
 	treeMap := mapTreesNew(input)
@@ -54,11 +100,10 @@ func countSquares(input string) int {
 					y2 := y + diff
 					if isTree(y2, x, treeMap) && isTree(y2, x2, treeMap) {
 						fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
-						drawSquare(x, x2, y, y2, row.Length)
+						// drawSquare(x, x2, y, y2, row.Length)
 						count++
 					}
 				}
-
 			}
 		}
 	}
