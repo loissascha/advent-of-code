@@ -168,6 +168,26 @@ func Test5Squares(t *testing.T) {
 	}
 }
 
+func Test6Squares(t *testing.T) {
+	input := `
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+	`
+	expectedCount := 6
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
 func Test30Squares(t *testing.T) {
 	input := `
 #####
