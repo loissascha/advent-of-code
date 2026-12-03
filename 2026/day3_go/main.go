@@ -47,14 +47,20 @@ func countSquares(input string) int {
 					x2 := x + dist - rotation
 					y2 := y + rotation
 
-					x3 := x - rotation
-					y3 := x + dist - rotation
+					// x3 := x - rotation
+					// y3 := x + dist - rotation
+					//
+					// y4 := y3 + rotation
+					// x4 := x2 - rotation
 
-					y4 := y3 + rotation
-					x4 := x2 - rotation
+					x3 := x + rotation - dist
+					y3 := y + dist
+
+					x4 := x2 + rotation - dist
+					y4 := y2 + dist
 
 					if isTree(y, x, treeMap) && isTree(y2, x2, treeMap) && isTree(y3, x3, treeMap) && isTree(y4, x4, treeMap) {
-						fmt.Println("found square with x:", x, "x2:", x2, "y:", y, "y2:", y2)
+						fmt.Printf("d: %d, r: %d, found square. x1/y1: %d/%d x2/y2: %d/%d x3/y3: %d/%d x4/y4: %d/%d \n", dist, rotation, x, y, x2, y2, x3, y3, x4, y4)
 						count++
 					}
 

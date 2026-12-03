@@ -186,6 +186,42 @@ func Test30Squares(t *testing.T) {
 	}
 }
 
+func Test1SquaresWithRotation(t *testing.T) {
+	input := `
+#...#
+.....
+.....
+.....
+#...#
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func Test2SquaresWithRotation(t *testing.T) {
+	input := `
+.#...
+....#
+.....
+#....
+...#.
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
 func Test6SquaresWithRotation(t *testing.T) {
 	input := `
 #..#..#
