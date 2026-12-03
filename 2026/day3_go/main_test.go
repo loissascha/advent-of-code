@@ -1,0 +1,187 @@
+package main
+
+import (
+	"fmt"
+	"testing"
+)
+
+func TestCase1(t *testing.T) {
+	input := `
+#...#
+.....
+.....
+.....
+#...#
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase2(t *testing.T) {
+	input := `
+.#..#
+.....
+.....
+.#..#
+.....
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase3(t *testing.T) {
+	input := `
+.....
+.....
+.##..
+.##..
+.....
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase4(t *testing.T) {
+	input := `
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+	`
+	expectedCount := 1
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase5(t *testing.T) {
+	input := `
+#..#
+.##.
+.##.
+#..#
+	`
+	expectedCount := 2
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase6(t *testing.T) {
+	input := `
+#...#
+.....
+..#.#
+.....
+#.#.#
+	`
+	expectedCount := 2
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase7(t *testing.T) {
+	input := `
+#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#
+	`
+	expectedCount := 2
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func TestCase8(t *testing.T) {
+	input := `
+.##..
+.##.#
+.....
+#.##.
+..##.
+	`
+	expectedCount := 2
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func Test5Squares(t *testing.T) {
+	input := `
+#.#.#
+.....
+#.#.#
+.....
+#.#.#
+	`
+	expectedCount := 5
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
+
+func Test30Squares(t *testing.T) {
+	input := `
+#####
+#####
+#####
+#####
+#####
+	`
+	expectedCount := 30
+
+	count := countSquares(input)
+	fmt.Println("final count:", count)
+
+	if count != expectedCount {
+		t.Fatal("wrong count:", count, "expected:", expectedCount)
+	}
+}
