@@ -17,6 +17,7 @@ func main() {
 }
 
 type Row struct {
+	Length        int
 	TreePositions []int
 }
 
@@ -88,6 +89,7 @@ func mapTreesNew(input string) map[int]Row {
 
 		row := Row{
 			TreePositions: []int{},
+			Length:        len(line),
 		}
 
 		for x, r := range line {
@@ -97,25 +99,6 @@ func mapTreesNew(input string) map[int]Row {
 		}
 		fmt.Println("adding y:", y)
 		treeRows[y] = row
-	}
-	return treeRows
-}
-
-func mapTrees(input string) map[int]map[int]bool {
-	lines := strings.Split(input, "\n")
-	treeRows := make(map[int]map[int]bool, len(lines))
-	for y, line := range lines {
-		line = strings.TrimSpace(line)
-		if line == "" {
-			continue
-		}
-
-		treeLine := make(map[int]bool, len(line))
-		for x, r := range line {
-			treeLine[x] = r == '#'
-		}
-
-		treeRows[y] = treeLine
 	}
 	return treeRows
 }
