@@ -13,7 +13,6 @@ func main() {
 	}
 
 	inputStr := string(input)
-	fmt.Println("input:", inputStr)
 
 	// part1(inputStr)
 	part1New(inputStr)
@@ -23,34 +22,31 @@ func main() {
 
 func part2(inputStr string) {
 	inputStr = strings.ReplaceAll(inputStr, "\n", "")
-	fmt.Println("new barcode:", inputStr)
 
 	count := columnize(inputStr)
-	fmt.Println("final count:", count)
+	fmt.Println("(part 2): final count:", count)
 }
 
-func part1(inputStr string) {
-	combinedCount := 0
-
-	lines := strings.Split(inputStr, "\n")
-	fmt.Println("lines:", lines)
-	for _, line := range lines {
-		line = strings.TrimSpace(line)
-		if line == "" {
-			continue
-		}
-		count := countInstructionsForBarcode(line)
-		combinedCount += count
-	}
-
-	fmt.Println("(part 1): combined count:", combinedCount)
-}
+// func part1(inputStr string) {
+// 	combinedCount := 0
+//
+// 	lines := strings.Split(inputStr, "\n")
+// 	for _, line := range lines {
+// 		line = strings.TrimSpace(line)
+// 		if line == "" {
+// 			continue
+// 		}
+// 		count := countInstructionsForBarcode(line)
+// 		combinedCount += count
+// 	}
+//
+// 	fmt.Println("(part 1): combined count:", combinedCount)
+// }
 
 func part1New(inputStr string) {
 	combinedCount := 0
 
 	lines := strings.Split(inputStr, "\n")
-	fmt.Println("lines:", lines)
 	for _, line := range lines {
 		line = strings.TrimSpace(line)
 		if line == "" {
@@ -63,26 +59,28 @@ func part1New(inputStr string) {
 	fmt.Println("(part 1): combined count new:", combinedCount)
 }
 
-type col struct {
-	contents []string
-}
-
 func columnize(barcode string) int {
 	columns := 1
 	for {
-		cols := make([]col, columns)
+		cols := make([]rune, columns)
 
 		failed := false
 		for i, r := range barcode {
 			idx := i % columns
-			if fitsInputInColumn(r, cols[idx].contents) {
-				cols[idx].contents = append(cols[idx].contents, string(r))
-			} else {
-				// next approach!
-				fmt.Println("doesnt fit in", cols[idx].contents, "input:", string(r))
-				failed = true
-				break
+			if r == '?' { // ? always fits
+				continue
 			}
+			if cols[idx] == 0 { // empty -> fits
+				cols[idx] = r
+				continue
+			}
+			if cols[idx] == r { // same as before
+				continue
+			}
+
+			// something different -> try next!
+			failed = true
+			break
 		}
 
 		if failed {
@@ -90,25 +88,9 @@ func columnize(barcode string) int {
 			continue
 		}
 
-		fmt.Println("columns:", columns, "cols:", cols)
 		break
 	}
 	return columns
-}
-
-func fitsInputInColumn(input rune, col []string) bool {
-	if input == '?' {
-		return true
-	}
-	for _, s := range col {
-		if s == "?" {
-			continue
-		}
-		if s != string(input) {
-			return false
-		}
-	}
-	return true
 }
 
 func countInstructionsForBarcode(barcode string) int {
