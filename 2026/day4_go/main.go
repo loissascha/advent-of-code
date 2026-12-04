@@ -74,6 +74,7 @@ func recursiveReplaceQuestionMarks(barcode string, colors []rune, results *[]str
 			recursiveReplaceQuestionMarks(b, colors, results)
 		}
 	} else {
+		fmt.Println("new result:", barcode)
 		*results = append(*results, barcode)
 	}
 }
