@@ -2,11 +2,33 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
 func main() {
+	input, err := os.ReadFile("input.txt")
+	if err != nil {
+		panic(err)
+	}
 
+	inputStr := string(input)
+	fmt.Println("input:", inputStr)
+
+	combinedCount := 0
+
+	lines := strings.Split(inputStr, "\n")
+	fmt.Println("lines:", lines)
+	for _, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+		count := countInstructionsForBarcode(line)
+		combinedCount += count
+	}
+
+	fmt.Println("combined count:", combinedCount)
 }
 
 func countInstructionsForBarcode(barcode string) int {
