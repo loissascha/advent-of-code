@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -20,9 +21,34 @@ func countInstructionsForBarcode(barcode string) int {
 		return 1
 	}
 
-	// test all possible barcode combinations
+	results := []string{}
+	recursiveReplaceQuestionMarks(barcode, colors, &results)
 
-	return 0
+	lowestCount := -1
+	for _, r := range results {
+		fmt.Println("testable barcode:", r)
+		count := findLowestCount(r)
+		if lowestCount == -1 {
+			lowestCount = count
+		}
+		if count < lowestCount {
+			lowestCount = count
+		}
+	}
+
+	return lowestCount
+}
+
+func recursiveReplaceQuestionMarks(barcode string, colors []rune, results *[]string) {
+	if hasQuestionMarks(barcode) {
+		idx := strings.Index(barcode, "?")
+		for _, c := range colors {
+			b := replacePositionWith(barcode, idx, c)
+			recursiveReplaceQuestionMarks(b, colors, results)
+		}
+	} else {
+		*results = append(*results, barcode)
+	}
 }
 
 func findLowestCount(barcode string) int {
