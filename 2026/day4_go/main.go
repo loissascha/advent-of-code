@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func main() {
 
@@ -24,11 +27,37 @@ func countInstructionsForBarcode(barcode string) int {
 }
 
 func findLowestCount(barcode string) int {
+	lowestCount := -1
 	for i := 0; i < len(barcode); i++ {
 		testStr := barcode[0:(i + 1)]
 		fmt.Println("teststr:", testStr)
+		if doesRepeatInBarcode(testStr, barcode) {
+			fmt.Println("FOUND!!")
+			count := len(testStr)
+			if lowestCount == -1 {
+				lowestCount = count
+			}
+			if count < lowestCount {
+				lowestCount = count
+			}
+		}
 	}
-	return 0
+	fmt.Println("lowest count:", lowestCount)
+	return lowestCount
+}
+
+func doesRepeatInBarcode(chunk, barcode string) bool {
+	fmt.Println("does repeat in barcode starting. chunk:", chunk, "barcode:", barcode)
+	sb := strings.Builder{}
+	for i := 0; i < len(barcode); i++ {
+		idx := i % len(chunk)
+		fmt.Println("idx:", idx, "i:", i)
+		sb.WriteByte(chunk[idx])
+	}
+	if sb.String() == barcode {
+		return true
+	}
+	return false
 }
 
 func replacePositionWith(barcode string, position int, new rune) string {
