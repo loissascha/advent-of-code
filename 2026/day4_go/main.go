@@ -23,17 +23,17 @@ func countInstructionsForBarcode(barcode string) int {
 	return 0
 }
 
-func replacePositionWith(barcode string, position int, new rune) string {
-	barcode = barcode[:position] + string(new) + barcode[position+1:]
-	return barcode
-}
-
 func findLowestCount(barcode string) int {
 	for i := 0; i < len(barcode); i++ {
 		testStr := barcode[0:(i + 1)]
 		fmt.Println("teststr:", testStr)
 	}
 	return 0
+}
+
+func replacePositionWith(barcode string, position int, new rune) string {
+	barcode = barcode[:position] + string(new) + barcode[position+1:]
+	return barcode
 }
 
 func hasQuestionMarks(barcode string) bool {
