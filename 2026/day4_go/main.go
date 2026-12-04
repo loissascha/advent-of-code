@@ -24,7 +24,8 @@ func countInstructionsForBarcode(barcode string) int {
 }
 
 func replacePositionWith(barcode string, position int, new rune) string {
-	return ""
+	barcode = barcode[:position] + string(new) + barcode[position+1:]
+	return barcode
 }
 
 func findLowestCount(barcode string) int {
