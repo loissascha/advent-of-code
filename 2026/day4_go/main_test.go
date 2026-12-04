@@ -1,6 +1,8 @@
 package main
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestBarcodeRGBRGBRGB(t *testing.T) {
 	barcode := "rgbrgbrgbr"
@@ -38,14 +40,25 @@ type barcodeTest struct {
 }
 
 var barcodeTests = []barcodeTest{
+	{input: "rgbrgbrgbr", expectedCount: 3},
 	{input: "?rv", expectedCount: 2},
+	{input: "o??v???y", expectedCount: 5},
+	{input: "??bg?v??", expectedCount: 4},
+	{input: "??b?????", expectedCount: 1},
+	{input: "???", expectedCount: 1},
 }
 
 func TestBarcodesWithIssues(t *testing.T) {
+	combinedCount := 0
 	for _, row := range barcodeTests {
 		count := countInstructionsForBarcode(row.input)
 		if count != row.expectedCount {
 			t.Error("Count is wrong. Input:", row.input, "got:", count, "expected:", row.expectedCount)
 		}
+		combinedCount += count
+	}
+
+	if combinedCount != 16 {
+		t.Fatal("combined count is wrong.. got:", combinedCount, "expected: 16")
 	}
 }
