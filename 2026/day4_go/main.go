@@ -18,6 +18,15 @@ func main() {
 	// part1(inputStr)
 	part1New(inputStr)
 
+	part2(inputStr)
+}
+
+func part2(inputStr string) {
+	inputStr = strings.ReplaceAll(inputStr, "\n", "")
+	fmt.Println("new barcode:", inputStr)
+
+	count := columnize(inputStr)
+	fmt.Println("final count:", count)
 }
 
 func part1(inputStr string) {
