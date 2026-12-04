@@ -31,3 +31,21 @@ func TestReplacePosition(t *testing.T) {
 		}
 	}
 }
+
+type barcodeTest struct {
+	input         string
+	expectedCount int
+}
+
+var barcodeTests = []barcodeTest{
+	{input: "?rv", expectedCount: 2},
+}
+
+func TestBarcodesWithIssues(t *testing.T) {
+	for _, row := range barcodeTests {
+		count := countInstructionsForBarcode(row.input)
+		if count != row.expectedCount {
+			t.Error("Count is wrong. Input:", row.input, "got:", count, "expected:", row.expectedCount)
+		}
+	}
+}
