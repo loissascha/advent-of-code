@@ -63,16 +63,6 @@ func TestBarcodesWithIssues(t *testing.T) {
 	}
 }
 
-// func TestLongBarcode(t *testing.T) {
-// 	input := "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
-// 	expectedCount := 16
-// 	count := countInstructionsForBarcode(input)
-//
-// 	if count != expectedCount {
-// 		t.Fatal("long barcode expected:", expectedCount, "got:", count)
-// 	}
-// }
-
 func TestNewApproach(t *testing.T) {
 	combinedCount := 0
 	for _, row := range barcodeTests {
@@ -84,5 +74,15 @@ func TestNewApproach(t *testing.T) {
 	}
 	if combinedCount != 16 {
 		t.Fatal("combined count is wrong.. got:", combinedCount, "expected: 16")
+	}
+}
+
+func TestLongBarcode(t *testing.T) {
+	input := "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+	expectedCount := 16
+	count := columnize(input)
+
+	if count != expectedCount {
+		t.Fatal("long barcode expected:", expectedCount, "got:", count)
 	}
 }
