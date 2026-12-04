@@ -10,3 +10,24 @@ func TestBarcodeRGBRGBRGB(t *testing.T) {
 		t.Fatal("Count is wrong. Got:", count, "expected:", expected)
 	}
 }
+
+type replacePosTest struct {
+	original        string
+	expected        string
+	replacePosition int
+	replaceWith     rune
+}
+
+var replacePosTests = []replacePosTest{
+	{original: "?rv", expected: "vrv", replacePosition: 0, replaceWith: 'v'},
+	{original: "v?v", expected: "vrv", replacePosition: 1, replaceWith: 'r'},
+}
+
+func TestReplacePosition(t *testing.T) {
+	for _, row := range replacePosTests {
+		result := replacePositionWith(row.original, row.replacePosition, row.replaceWith)
+		if result != row.expected {
+			t.Fatal("Failed to replace barcode. Result:", result, "expected:", row.expected)
+		}
+	}
+}
