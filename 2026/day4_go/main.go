@@ -15,6 +15,11 @@ func main() {
 	inputStr := string(input)
 	fmt.Println("input:", inputStr)
 
+	part1(inputStr)
+
+}
+
+func part1(inputStr string) {
 	combinedCount := 0
 
 	lines := strings.Split(inputStr, "\n")
@@ -28,7 +33,7 @@ func main() {
 		combinedCount += count
 	}
 
-	fmt.Println("combined count:", combinedCount)
+	fmt.Println("(part 1): combined count:", combinedCount)
 }
 
 func countInstructionsForBarcode(barcode string) int {
